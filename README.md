@@ -308,3 +308,7 @@ pwsh -NoProfile -File tools\bootstrap_dev.ps1
 - [@arcsin1/pptx2json](https://www.npmjs.com/package/@arcsin1/pptx2json) — PPTX 匯入底層，用於解析 PPTX 並轉換為可編輯的結構化資料。
 - [@arcsin1/html2pptx](https://www.npmjs.com/package/@arcsin1/html2pptx) — PPTX 匯出底層，用於將 HTML 轉換為可編輯的真實 PPTX 檔案。
 - [arcsin1/style-generate-skill](https://github.com/arcsin1/style-generate-skill) — 風格生成 Skill，用於把參考設計、配色與排版要求整理成可匯入應用的風格包。
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)

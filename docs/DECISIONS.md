@@ -483,3 +483,9 @@ Windows 驗收使用未發布 x64 目錄包。`tools/windows-security-smoke.ts` 
 - style-import 的 JSON-only＋解析失敗重試：跨 provider，不換成 Anthropic structured outputs。
 
 適合回貢上游（1、2 項），需維護者在當次對話同意。
+
+## 2026-12-09：Dependabot 告警（pnpm overrides 升版）
+
+`package.json` 的 `pnpm.overrides` 調整後重產 `pnpm-lock.yaml`：`cross-spawn` ^7.1.2（#86、#99、#100，1 嚴重 2 高）、`tar` ^8.0.2（19 筆，電子打包鏈 `electron-builder → app-builder-lib／node-gyp` 的開發依賴，7.x 線沒有涵蓋全部告警的版本）、`ws` ^8.23.0（#88，8.22.0 → 8.23.1）、`fast-xml-parser` ^5.12.1（#85）、`unzipper` ^0.12.5（#105，高；執行期，經 `exceljs 4.4.0` 的 0.10.14 → 0.12.5，與 `app-builder-lib` 用的同一版，API 由匯入圖表測試覆蓋）。
+驗證：`pnpm install --frozen-lockfile`、`tools\dev_check.ps1`、`pnpm typecheck` 通過；`pnpm test` 1344 項通過，`image-generation-handlers.test.ts` 兩項在整套並行時逾時、單獨重跑 4/4 通過（並行負載造成，非本次改動）。`chart-data-import-formats.test.ts`（走 exceljs＋unzipper）通過。
+未處理：#101 glob（中）與 #87 minimatch（中）。glob 7.2.3 來自 exceljs／unzipper 的舊鏈、修補版 14.0.6 不相容；minimatch 3.x／5.x 由 eslint 與 archiver 帶入，沒有同主版本的修補。兩者都只在建置或讀檔工具鏈，保留開啟。

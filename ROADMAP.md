@@ -26,7 +26,6 @@
 
 | 不做什麼 | 理由 | 什麼情況下重新考慮 |
 | --- | --- | --- |
-| 為了讓警報消失把 `http-cache-semantics` 升到 4.3.0 | 實測 4.3.0 與 4.2.0 對同一組 `max-stale` 請求行為相同，升版只會消警報、漏洞還在（`docs/DECISIONS.md` 2026-11-08 `http-cache-semantics` 條目） | 公告已撤回（`docs/DECISIONS.md` 2026-11-08 條目），不重新考慮 |
 | 用 `allowUnusedPatches`、放寬 unused-patch 檢查，或在 `dependabot.yml` 用 ignore 擋 SDK 傳遞依賴 | patch 仍是必要的；ignore 只過濾直接依賴，擋不住傳遞重解析，加了只是裝飾（`docs/DECISIONS.md` 2026-10-26 條目 決定 2、3） | 移除 patch 的觸發條件成立後不再需要 |
 | 把完整 vitest 或產品構建放進 `tools\dev_check.ps1` | 本機提交閘門要維持輕量（`AGENTS.md:11`）；產品測試已由 CI 的 `product tests (windows / node 24)` job 跑 | 維護者改變本機閘門的定位 |
 | 恢復 macOS／Linux 打包或平台分支 | 本 fork 只維護 Windows 11，相關設定與二進位資源已全數刪除（`FORK.md:9`、`CHANGELOG.md` v2.5.3 段） | 維護者明確要求支援其他平台 |

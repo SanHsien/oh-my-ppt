@@ -489,3 +489,12 @@ Windows 驗收使用未發布 x64 目錄包。`tools/windows-security-smoke.ts` 
 `package.json` 的 `pnpm.overrides` 調整後重產 `pnpm-lock.yaml`：`cross-spawn` ^7.1.2（#86、#99、#100，1 嚴重 2 高）、`tar` ^8.0.2（19 筆，電子打包鏈 `electron-builder → app-builder-lib／node-gyp` 的開發依賴，7.x 線沒有涵蓋全部告警的版本）、`ws` ^8.23.0（#88，8.22.0 → 8.23.1）、`fast-xml-parser` ^5.12.1（#85）、`unzipper` ^0.12.5（#105，高；執行期，經 `exceljs 4.4.0` 的 0.10.14 → 0.12.5，與 `app-builder-lib` 用的同一版，API 由匯入圖表測試覆蓋）。
 驗證：`pnpm install --frozen-lockfile`、`tools\dev_check.ps1`、`pnpm typecheck` 通過；`pnpm test` 1344 項通過，`image-generation-handlers.test.ts` 兩項在整套並行時逾時、單獨重跑 4/4 通過（並行負載造成，非本次改動）。`chart-data-import-formats.test.ts`（走 exceljs＋unzipper）通過。
 未處理：#101 glob（中）與 #87 minimatch（中）。glob 7.2.3 來自 exceljs／unzipper 的舊鏈、修補版 14.0.6 不相容；minimatch 3.x／5.x 由 eslint 與 archiver 帶入，沒有同主版本的修補。兩者都只在建置或讀檔工具鏈，保留開啟。
+
+## 2026-12-25：Dependabot 告警（vite、papaparse、http-cache-semantics、parse5）
+
+- `vite` 7.3.8、`papaparse` 5.7.2、`parse5` 8.1.1。
+- `http-cache-semantics` 升到 4.3.0，修 GHSA-f27v-pv5m-c5g6（`Vary` 萬用字元）。4.3.0 仍沒有處理零保鮮期項目的 `max-stale`（2026-11-08 的實測結論），所以本地修補移植成 `patches/http-cache-semantics@4.3.0.patch`，內容不變。原先「不升 4.3.0」的理由是沒有安全收益；這次有新的公告，因此改判。
+
+驗證：型別檢查、`pnpm build`、`tools\dev_check.ps1` 通過；`pnpm test` 1343 項通過、3 項在滿載時逾時，單獨重跑連同安全邊界測試 26 項全過。
+
+**延後**：`cheerio` 帶進來的 `domutils` 3.2.2（GHSA-67qx-9g9r-35qr、GHSA-42h4-gpjh-8xhf 等）。`cheerio-select` 2.1.0 與 `css-select` 5 要用 `domutils` 3 才有的函式，在另一個 repo（AIHOT）實測強制換成 4.1.2 後，每次查詢都會拋出 `adapter.isTag is not a function`。`getFeed()` 沒有用到；另一項是大量巢狀節點時查詢變慢，處理的是使用者自己匯入的檔案，不會外洩資料。`cheerio` 或 `cheerio-select` 支援 4.1 以上時再升。

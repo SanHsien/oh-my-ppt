@@ -512,3 +512,7 @@ Windows 驗收使用未發布 x64 目錄包。`tools/windows-security-smoke.ts` 
 - 什麼時候重看：上游放出 v3 原始碼。
 
 水位：commit `006e617929890321ce00b1948ef1ccd138a93e43`；PR `#161`；issue `#163`。
+
+## 2026-12-26：上游文件網站 2.11.0 → 3.2.1
+
+昨天審完 v3.0～v3.2 的提交時漏了推進網站版本，讓 `Upstream check` 繼續紅。網站的 `version.json` 只是跟著 v3 發版，v3 沒有公開原始碼，結論同上一節：不採用。`reviewed_website_version` → 3.2.1。

@@ -498,3 +498,17 @@ Windows 驗收使用未發布 x64 目錄包。`tools/windows-security-smoke.ts` 
 驗證：型別檢查、`pnpm build`、`tools\dev_check.ps1` 通過；`pnpm test` 1343 項通過、3 項在滿載時逾時，單獨重跑連同安全邊界測試 26 項全過。
 
 **延後**：`cheerio` 帶進來的 `domutils` 3.2.2（GHSA-67qx-9g9r-35qr、GHSA-42h4-gpjh-8xhf 等）。`cheerio-select` 2.1.0 與 `css-select` 5 要用 `domutils` 3 才有的函式，在另一個 repo（AIHOT）實測強制換成 4.1.2 後，每次查詢都會拋出 `adapter.isTag is not a function`。`getFeed()` 沒有用到；另一項是大量巢狀節點時查詢變慢，處理的是使用者自己匯入的檔案，不會外洩資料。`cheerio` 或 `cheerio-select` 支援 4.1 以上時再升。
+
+## 2026-12-25：`semver` 告警修補，其餘延後
+
+- `semver` 7.7.4 → 7.8.6（GHSA-rfgr-cjwv-66j6），以 `pnpm.overrides` 固定；5.x、6.x 不在受影響範圍。
+- `css-what`、`domutils`：兩者都由 `cheerio` 的 `css-select` 5／`htmlparser2` 帶入，修正版跨主版本。`cheerio` 發布改用 `css-select` 7 的版本時一併升級。
+- `minimatch` 維持延後，理由見前文同名條目。
+
+## 2026-12-25：上游 v3.0～v3.2（`a1c740c..006e617`，8 筆）
+
+- 全部略過：公開 repo 只更新 README、CHANGELOG、圖片與版號，沒有放出 v3 的原始碼（`src/` 無變動）。v3 的新介面與媒體工作台因此無從移植。
+- PR #161（日文 README）、issue #162（求職貼文）不採用；issue #163（自訂 API 的 deepseek-flash 無法設定思考強度）只看標題，未在本 fork 重現。
+- 什麼時候重看：上游放出 v3 原始碼。
+
+水位：commit `006e617929890321ce00b1948ef1ccd138a93e43`；PR `#161`；issue `#163`。

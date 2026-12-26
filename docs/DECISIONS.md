@@ -516,3 +516,14 @@ Windows 驗收使用未發布 x64 目錄包。`tools/windows-security-smoke.ts` 
 ## 2026-12-26：上游文件網站 2.11.0 → 3.2.1
 
 昨天審完 v3.0～v3.2 的提交時漏了推進網站版本，讓 `Upstream check` 繼續紅。網站的 `version.json` 只是跟著 v3 發版，v3 沒有公開原始碼，結論同上一節：不採用。`reviewed_website_version` → 3.2.1。
+
+## 2026-12-26：`domutils`、`css-what`、`minimatch` 警示修正（取代先前的延後）
+
+`cheerio` 1.2.0 帶進來的整組套件改用新版：`domutils` 4.1.2、`css-select` 7、`css-what` 8.1、`domhandler` 6、`dom-serializer` 3.2、`htmlparser2` 12、`boolbase` 2。先前只換 `domutils` 會壞，是因為 `cheerio-select` 2.1.0 還在呼叫舊版的函式；這次連它一起修。
+
+- 修補內容只有三處：改叫 `_compileUnsafe`、`isTag` 改從 `domhandler` 取、拿掉新版已沒有的 `filters`／`pseudos`／`aliases` 轉出。`cheerio-select`（BSD-2-Clause，Felix Böhm）主線的相依已升到同一組版本，只是還沒發布。
+- 實測：22 種查詢、改寫與輸出，ESM 與 CommonJS 兩種載入方式的結果都和舊版相同。
+- 修補檔是 `patches/cheerio-select@2.1.0.patch`，版本覆寫在 `package.json` 的 `pnpm.overrides`。
+- `minimatch` 只把 9.x、10.x 換成 11；3.x、5.x 不在公告範圍，也不相容，所以不動。先前判定會壞是因為連 3.x 一起換。
+- 型別檢查、建置、Windows 打包（資料夾版）通過。完整測試 1347 項有 2 項逾時、1 個檔案在下載 Electron 時失敗，單獨重跑 18 項全過。
+- 什麼時候移除：`cheerio` 發布相依 `domutils` 4.1 以上的版本；`electron-builder`、`typescript-eslint` 自己改用 `minimatch` 11。

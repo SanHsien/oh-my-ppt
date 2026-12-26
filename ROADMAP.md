@@ -12,7 +12,6 @@
 
 | 項目 | 為什麼 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
-| 重審 `minimatch` 告警處置：評估升 `eslint` 10.15 | 中期「重審 `minimatch`」的觸發條件已成立：`eslint` 10.15.0（2026-11-13 發布）是第一個依賴 `minimatch ^11.0.5` 的版本（10.14.0 仍是 `^10.2.6`，`npm view eslint@<版本> dependencies.minimatch`）；`electron-builder` 26.18.0 的 `app-builder-lib` 仍是 `^10.2.5`。要判斷的點：本 repo 是 `eslint ^9.39.1`，升 10 是主版本，而 `eslint-plugin-react` 7.37.5 的 peer 只到 `^9.7` | 升級後 `pnpm install --frozen-lockfile`、`pnpm test`、`pnpm run build` 與封裝冒煙皆綠；`gh api repos/SanHsien/oh-my-ppt/dependabot/alerts?state=open` 無 minimatch 項目；Dependabot 的 minimatch 更新 run 不再 failure。外掛不支援 eslint 10 而續延時，在 `docs/DECISIONS.md` 記下理由，並把新的重審條件寫回中期表（2026-11-08 條目的其他兩個條件：`pnpm why minimatch --prod` 出現 `>= 7.0.0, < 11.0.1`、`electron-builder` 改用 minimatch >= 11） | Claude Sonnet | 2026-11-21 `npm view`；`docs/DECISIONS.md` 2026-11-08 條目的重審條件 |
 
 ## 中期：等條件成立再做
 

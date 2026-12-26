@@ -183,11 +183,21 @@
       "brace-expansion@1": "^1.1.18",
       "cross-spawn": "^7.1.2",
       "tar": "^8.0.2",
-      "unzipper": "^0.12.5"
+      "unzipper": "^0.12.5",
+      "boolbase": "^2.0.0",
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0",
+      "dom-serializer": "^3.2.0",
+      "domelementtype": "^3.0.0",
+      "domhandler": "^6.0.1",
+      "domutils": "^4.1.2",
+      "htmlparser2": "^12.0.0",
+      "minimatch@>=9 <11": "^11.0.27"
     },
     "patchedDependencies": {
       "@electron-internal/extract-zip@1.0.5": "patches/@electron-internal__extract-zip@1.0.5.patch",
       "braces@3.0.3": "patches/braces@3.0.3.patch",
+      "cheerio-select@2.1.0": "patches/cheerio-select@2.1.0.patch",
       "sprintf-js@1.1.3": "patches/sprintf-js@1.1.3.patch",
       "http-cache-semantics@4.3.0": "patches/http-cache-semantics@4.3.0.patch",
       "@langchain/langgraph-sdk@~1.12.1": "patches/@langchain__langgraph-sdk@1.12.x.patch"

@@ -527,3 +527,11 @@ Windows 驗收使用未發布 x64 目錄包。`tools/windows-security-smoke.ts` 
 - `minimatch` 只把 9.x、10.x 換成 11；3.x、5.x 不在公告範圍，也不相容，所以不動。先前判定會壞是因為連 3.x 一起換。
 - 型別檢查、建置、Windows 打包（資料夾版）通過。完整測試 1347 項有 2 項逾時、1 個檔案在下載 Electron 時失敗，單獨重跑 18 項全過。
 - 什麼時候移除：`cheerio` 發布相依 `domutils` 4.1 以上的版本；`electron-builder`、`typescript-eslint` 自己改用 `minimatch` 11。
+
+## 2026-12-29：上游 v3.3.0（`006e617..c01000c`，3 筆）
+
+全部略過。這三筆是從公開 repo **拿掉**原始碼：獨立 HTML 編輯器的頁面與匯入程式、二十多個樣式、三個打包執行檔；兩個執行階段腳本換成壓縮後的版本。照著同步會讓本 fork 少掉現有功能，也看不到改了什麼。
+
+- `@arcsin1/html2pptx` 0.2.2、`pptx2json` 0.2.2、`presentation-editor-runtime` 0.0.14 是配合 v3 的升版，本 fork 停在 v2 的程式，不跟。
+- 文件網站 3.2.1 → 3.3.0 只是跟著發版，結論相同；`reviewed_website_version` → 3.3.0。
+- **重審條件**：上游放出 v3 原始碼，或這三個套件出現安全公告。

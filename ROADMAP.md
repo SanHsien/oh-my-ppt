@@ -17,6 +17,7 @@
 
 | 項目 | 觸發條件 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
+| 恢復全新安裝，再合併 PR #52（`tar` 8.2.3 安全更新） | `@arcsin1/pptx2json` 在 npm 恢復（2026-12-30 起整個套件 404，上游自己也裝不了）；到 2027-01-06 還沒恢復，就改評估自己寫或換掉 PPTX 匯入 | `pnpm install --frozen-lockfile` 全新安裝成功、PR #52 的 `product tests` 轉綠後合併 | 艦隊長 | PR #52 的 CI 紀錄；該套件是 AGPL 且只有壓縮後的程式，不放進本 repo；本機備份 `C:\AgentData\Backups\oh-my-ppt-arcsin1-packages-20261230` |
 | 審查上游新項目並判斷採用與否 | `Upstream check` workflow（週一）轉 failure，代表上游有水位之後的新 commit、PR、issue 或網站版本；failure 不是工具壞 | `docs/DECISIONS.md` 新增一筆逐項判斷與證據；`tools/upstream_baseline.json` 水位推進；採用者先有紅燈測試，`pnpm test` 綠。注意上游 v2.9.0 之後的功能原始碼未公開（`docs/DECISIONS.md` 2026-11-02 與 2026-10-24 的上游審查條目） | Claude Sonnet | `.github/workflows/upstream-check.yml:11`；`docs/DECISIONS.md` 2026-11-02 與 2026-10-24 的上游審查條目；`AGENTS.md:8` |
 | 移除 `@langchain/langgraph-sdk` 的封裝 patch | 上游 SDK 的 1.x 發行檔不再 import `.pnpm` 內嵌路徑，或 `@langchain/langgraph`／`deepagents` 接受 SDK 2.x 並完成升級 | `package.json` 的 `patchedDependencies` 該鍵、`patches/@langchain__langgraph-sdk@1.12.x.patch`、`tests/unit/security/langgraph-sdk-patch.test.ts` 第二條同一個 commit 移除；`pnpm install --frozen-lockfile`、`pnpm test`、封裝冒煙皆綠；下一次 Dependabot npm run success | Claude Sonnet | `docs/DECISIONS.md` 2026-10-26 條目（觸發條件段） |
 | 把 geometry inspector 接進生成、編輯或預覽流程，並一併處理寫死 1920×1080 的畫布尺寸 | 維護者決定要讓版面量測實際影響產出（目前未接線，不影響產出） | 模組接上後，9:16、1:1 等比例投影片不再誤報下緣溢出（先有重現測試）；`FORK.md` 與 `README.md:149` 的「尚未接上」敘述同一個 commit 更新；`pnpm test` 綠 | Claude Opus | `FORK.md:37`；`src/shared/geometry-inspector.ts:73`；深掃報告 F9b |

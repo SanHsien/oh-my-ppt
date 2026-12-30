@@ -535,3 +535,9 @@ Windows 驗收使用未發布 x64 目錄包。`tools/windows-security-smoke.ts` 
 - `@arcsin1/html2pptx` 0.2.2、`pptx2json` 0.2.2、`presentation-editor-runtime` 0.0.14 是配合 v3 的升版，本 fork 停在 v2 的程式，不跟。
 - 文件網站 3.2.1 → 3.3.0 只是跟著發版，結論相同；`reviewed_website_version` → 3.3.0。
 - **重審條件**：上游放出 v3 原始碼，或這三個套件出現安全公告。
+
+## 2026-12-30：減少不必要的 Actions 執行
+
+維護者有其他 repo 因為推送時執行太多流程而被 GitHub 停用 Actions。本 repo 改為：只改維護紀錄的推送不跑 CI，只改文件的推送不跑 CodeQL。PR、排程與手動執行不變，所以必過檢查不受影響。維護紀錄的連結由推送前的本機檢查把關。
+
+**重審條件**：文件類修改弄壞檢查卻沒被發現時。

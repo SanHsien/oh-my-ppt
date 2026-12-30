@@ -182,7 +182,7 @@
       "@electron/get>undici": "^7.30.1",
       "brace-expansion@1": "^1.1.18",
       "cross-spawn": "^7.1.2",
-      "tar": "^8.0.2",
+      "tar": "^8.1.9",
       "unzipper": "^0.12.5",
       "boolbase": "^2.0.0",
       "css-select": "^7.0.0",

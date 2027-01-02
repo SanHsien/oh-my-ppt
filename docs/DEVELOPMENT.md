@@ -105,3 +105,15 @@ CI 在 Windows-latest 矩陣（Python 3.10–3.14）跑同一套 gate，另有�
 - 不要向 `upstream` 開 PR 或 push 到 `upstream`。
 - 不要提交真實 API Key、私人模型 Token、未經授權的商業簡報素材或 `.env` 檔案。
 - 測試必須是合成樣本與規格檢查，不能拿真實個人敏感文件當 fixture。
+
+### 自訂模型的 thinking 引數
+
+在「設定 → 基礎模型配置」新增或編輯模型。選擇「OpenAI / 相容 Chat Completions」才會出現「thinking 引數」。這個選單處理服務相容性。此版本沒有可貼上 JSON 的欄位，也沒有思考強度選單。如果已安裝版本的說明中心仍提示貼上 JSON，請以這裡為準。
+
+| 選擇 | 實際行為 |
+|---|---|
+| 自動處理（推薦） | 自訂 Chat Completions 網址通常會附加 `thinking.type=disabled`。留空或使用 `api.openai.com` 時省略。 |
+| 不傳送 thinking 引數 | 收到 `unsupported parameter: thinking` 時可使用。程式省略這個引數，由服務端決定預設行為。 |
+| OpenAI Responses | 不顯示上述選單，也不附加 Chat Completions 的相容性引數。 |
+
+只要檢查請求選項，執行 `pnpm exec vitest run tests/unit/openai-model-options.test.ts` 即可。請勿為驗證設定格式傳送真實金鑰或發出付費請求。

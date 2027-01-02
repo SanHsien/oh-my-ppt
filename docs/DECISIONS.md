@@ -541,3 +541,11 @@ Windows 驗收使用未發布 x64 目錄包。`tools/windows-security-smoke.ts` 
 維護者有其他 repo 因為推送時執行太多流程而被 GitHub 停用 Actions。本 repo 改為：只改維護紀錄的推送不跑 CI，只改文件的推送不跑 CodeQL。PR、排程與手動執行不變，所以必過檢查不受影響。維護紀錄的連結由推送前的本機檢查把關。
 
 **重審條件**：文件類修改弄壞檢查卻沒被發現時。
+
+## 2027-01-02 上游圖片與自訂模型設定
+
+- [`d4e1a0b`](https://github.com/arcsin1/oh-my-ppt/commit/d4e1a0b128e890d4b935b0683bdcc3ead2b76c19) 刪除 `docs/images/style.webp`，更新 `v3-home.webp`、`v3-layouts.webp`、`v3-style.webp`。本 fork 的 Markdown 未引用這四個檔案，產品仍是 v2，略過 v3 展示圖片。未變更程式或套件，不能恢復 PPTX 匯入依賴。
+- 嚴格檢查只列這一筆提交，官網仍為 3.3.0。沒有新 PR 或 issue，保留水位。另追查先前紀錄中的三項。
+- [PR #161](https://github.com/arcsin1/oh-my-ppt/pull/161) 的三份差異只新增 v3 日文說明和兩處導覽連結。保留本 fork 的繁中和英文說明。[Issue #162](https://github.com/arcsin1/oh-my-ppt/issues/162) 是求職貼文，已關閉，沒有產品改動。
+- [Issue #163](https://github.com/arcsin1/oh-my-ppt/issues/163) 是 v3.1.0 的自訂 DeepSeek 模型設定問題。已讀內文與兩則回應，原作者表示可設定，但未提供本 fork 適用的程式修正。v2 的 `ModelConfigDialog.tsx` 與 `model/options.ts` 僅決定是否傳送相容性引數，沒有任意 JSON 或推理強度欄位。先更正[開發與驗證說明](DEVELOPMENT.md#自訂模型的-thinking-引數)，不改 API 行為或預設費用。若上游公開可檢視的實作，再對照儲存格式與各協定。
+- [PR #52](https://github.com/SanHsien/oh-my-ppt/pull/52) 獨立列管。官方 npm 的 `@arcsin1/html2pptx` 0.2.1、`pptx-ooxml-geometry` 0.0.2、`presentation-editor-runtime` 0.0.8 登錄資料可讀，發行檔完整性欄位符合鎖檔。相同作者的 `@arcsin1/pptx2json` 0.2.1 和 0.2.2 均回傳 404。快取安裝無法驗證新使用者能否安裝，合併條件維持不變。

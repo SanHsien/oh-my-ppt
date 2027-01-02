@@ -63,3 +63,10 @@ gh repo set-default --view
 ## 尚未宣稱範圍
 
 - **沒有**在全套生產環境中執行 Electron 安裝包打包（`build:win`），僅確保開發模式、型別與維護門禁 100% 綠燈。
+
+## 2027-01-02 上游裁決與模型設定核對
+
+- `57a938fe67` 補上[上游清冊](docs/UPSTREAM.md)與 [#163 的相容性說明](docs/DEVELOPMENT.md#自訂模型的-thinking-引數)。只調整維護文件與查核水位，不改請求、產品畫面或依賴。
+- Windows 維護檢查 33 項通過。提交、PR、issue、官網四項上游檢查均已核對，`--strict` 通過。
+- Node 24.22.1、pnpm 10.10.0 以本機快取驗證。首次並行載入 Electron 遇到 Windows 錯誤 183，四份測試共 19 項通過，另一份未執行。確認 Electron 已安裝且版本吻合，再單獨補跑 `openai-model-options.test.ts`，9 項全過。未呼叫外部模型。程式內的舊版說明仍須配合產品測試另行修正。
+- 全新安裝仍遇到 [#52](https://github.com/SanHsien/oh-my-ppt/pull/52) 的 npm 404。上游檢查通過與產品安裝分開記錄。

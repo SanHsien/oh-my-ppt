@@ -554,3 +554,13 @@ Windows 驗收使用未發布 x64 目錄包。`tools/windows-security-smoke.ts` 
 
 - 依 [#163](https://github.com/arcsin1/oh-my-ppt/issues/163) 的回報重查此版設定。說明中心與文件改為示範「自動處理」及「不傳送 thinking 引數」。移除無法貼入設定的 JSON 範例和複製按鈕，保留原有請求邏輯。對應測試會從說明中心的 thinking 分頁檢查實際文字。
 - 依 [GHSA-2xrw-5p2q-h55j](https://github.com/advisories/GHSA-2xrw-5p2q-h55j) 修補鎖檔，沿用原相容範圍。保留產品 CI 的全新安裝與 PR #52 的合併條件，不改套件來源。
+
+## 2027-01-02：`tar` 8.2.3、`ws` 8.23.4
+
+- `tar` 8.2.1 以前有安全漏洞（Dependabot #122、#123、#124）。它是打包工具帶進來的，只在開發時使用。
+- `ws` 8.23.4 以前，收到特製的訊息會卡住或吃光記憶體（Dependabot #125–#128，high）。它由 `openai`、`langsmith` 等執行時套件帶進來。
+- 兩者都由 `package.json` 的 `pnpm.overrides` 控制，下限改成 `^8.1.9` 與 `^8.23.4`。
+
+GitHub 上的全新安裝仍因 `@arcsin1/pptx2json` 從 npm 消失而失敗，和這次更新無關。這次以本機快取安裝後驗證；不等套件恢復，是因為 `ws` 是執行時的高風險漏洞。
+
+**移除條件**：上層套件自己要求的版本都在上述版本以上時。

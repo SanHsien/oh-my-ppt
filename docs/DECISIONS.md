@@ -549,3 +549,8 @@ Windows 驗收使用未發布 x64 目錄包。`tools/windows-security-smoke.ts` 
 - [PR #161](https://github.com/arcsin1/oh-my-ppt/pull/161) 的三份差異只新增 v3 日文說明和兩處導覽連結。保留本 fork 的繁中和英文說明。[Issue #162](https://github.com/arcsin1/oh-my-ppt/issues/162) 是求職貼文，已關閉，沒有產品改動。
 - [Issue #163](https://github.com/arcsin1/oh-my-ppt/issues/163) 是 v3.1.0 的自訂 DeepSeek 模型設定問題。已讀內文與兩則回應，原作者表示可設定，但未提供本 fork 適用的程式修正。v2 的 `ModelConfigDialog.tsx` 與 `model/options.ts` 僅決定是否傳送相容性引數，沒有任意 JSON 或推理強度欄位。先更正[開發與驗證說明](DEVELOPMENT.md#自訂模型的-thinking-引數)，不改 API 行為或預設費用。若上游公開可檢視的實作，再對照儲存格式與各協定。
 - [PR #52](https://github.com/SanHsien/oh-my-ppt/pull/52) 獨立列管。官方 npm 的 `@arcsin1/html2pptx` 0.2.1、`pptx-ooxml-geometry` 0.0.2、`presentation-editor-runtime` 0.0.8 登錄資料可讀，發行檔完整性欄位符合鎖檔。相同作者的 `@arcsin1/pptx2json` 0.2.1 和 0.2.2 均回傳 404。快取安裝無法驗證新使用者能否安裝，合併條件維持不變。
+
+## 2027-01-02 讓模型說明對應實際可用的選項
+
+- 依 [#163](https://github.com/arcsin1/oh-my-ppt/issues/163) 的回報重查此版設定。說明中心與文件改為示範「自動處理」及「不傳送 thinking 引數」。移除無法貼入設定的 JSON 範例和複製按鈕，保留原有請求邏輯。對應測試會從說明中心的 thinking 分頁檢查實際文字。
+- 依 [GHSA-2xrw-5p2q-h55j](https://github.com/advisories/GHSA-2xrw-5p2q-h55j) 修補鎖檔，沿用原相容範圍。保留產品 CI 的全新安裝與 PR #52 的合併條件，不改套件來源。

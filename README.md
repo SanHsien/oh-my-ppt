@@ -134,7 +134,7 @@ Oh My PPT 提供全新解法：
      | **輔助 / 標籤** | `#A4BBA0` / `#A8C29E` | 鼠尾草灰綠，對比度 >5.2:1 |
 
 2. 📖 **內建原生離線說明中心（`/help`）**：
-   - 完整收錄常見問題（FAQ）、各大 AI 模型（OpenAI、Claude、Gemini、DeepSeek、Ollama 等）配置指引，以及深度思考推理模型（R1、o1/o3、Claude 3.7）JSON 參數速查。
+   - 完整收錄常見問題（FAQ）、各大 AI 模型（OpenAI、Claude、Gemini、DeepSeek、Ollama 等）配置指引，以及 [Chat Completions 的 thinking 引數設定](docs/help/thinking.md)。
    - 側邊欄「幫助文件」與設定頁「模型說明」全面改為站內原生切換，無需開啟瀏覽器，完全離線可用。
    - 主進程版本更新檢查由上游官網轉向本 repo 專屬 GitHub Releases API，完全阻斷向原作者伺服器的背景通訊。
 

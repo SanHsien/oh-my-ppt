@@ -134,7 +134,7 @@ In addition to the core capabilities of Oh My PPT, this maintenance fork introdu
      | **Muted/Chips** | `#A4BBA0` / `#A8C29E` | Clear pale sage, contrast >5.2:1 |
 
 2. 📖 **Built-in Offline Help Center (`/help`)**:
-   - Comprehensive offline guides covering FAQs, AI model setup (OpenAI, Claude, Gemini, DeepSeek, Ollama, Qwen), and Thinking/Reasoning JSON parameter references.
+   - Comprehensive offline guides covering FAQs, AI model setup (OpenAI, Claude, Gemini, DeepSeek, Ollama, Qwen), and the [thinking compatibility options for Chat Completions](docs/help/thinking.md) (Traditional Chinese).
    - Direct in-app navigation from the sidebar and settings, completely eliminating external links to the upstream website.
    - Version update checks redirected to this repository's GitHub Releases API, blocking all upstream telemetry.
 

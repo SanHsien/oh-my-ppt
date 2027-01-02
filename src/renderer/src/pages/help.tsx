@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/Tabs'
 import { Card } from '../components/ui/Card'
 import { Input } from '../components/ui/Input'
-import { HelpCircle, Cpu, Brain, Check, Copy, Search } from 'lucide-react'
+import { HelpCircle, Cpu, Brain, Search } from 'lucide-react'
 
 const FAQ_ITEMS = [
   {
@@ -89,45 +89,10 @@ const MODEL_GUIDES = [
   }
 ]
 
-const THINKING_CONFIGS = [
-  {
-    title: 'DeepSeek R1',
-    desc: '預設會主動輸出推理思考內容，無需額外參數。建議調整較大的 max_tokens：',
-    json: '{\n  "max_tokens": 8000\n}'
-  },
-  {
-    title: 'OpenAI o1 / o3-mini',
-    desc: '支援透過 reasoning_effort 調節思考強度（low / medium / high）：',
-    json: '{\n  "reasoning_effort": "medium"\n}'
-  },
-  {
-    title: 'Claude 3.7 Sonnet (Thinking)',
-    desc: '開啟延伸思考模式並設定思考 token 預算：',
-    json: '{\n  "thinking": {\n    "type": "enabled",\n    "budget_tokens": 4000\n  }\n}'
-  },
-  {
-    title: 'Google Gemini 2.0 Flash (Thinking)',
-    desc: '設定思考預算（0 為關閉思考，1~8192 為自訂預算）：',
-    json: '{\n  "thinkingBudget": 4000\n}'
-  },
-  {
-    title: 'Qwen2.5 / 3 (vLLM / SGLang 自建服務)',
-    desc: '若自建後端支援 chat_template_kwargs 思考參數：',
-    json: '{\n  "chat_template_kwargs": {\n    "enable_thinking": true\n  }\n}'
-  }
-]
-
 export function HelpPage(): React.JSX.Element {
   const [searchParams, setSearchParams] = useSearchParams()
   const activeTab = searchParams.get('tab') || 'faq'
   const [searchQuery, setSearchQuery] = useState('')
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null)
-
-  const handleCopy = (text: string, index: number): void => {
-    void navigator.clipboard.writeText(text)
-    setCopiedIndex(index)
-    setTimeout(() => setCopiedIndex(null), 2000)
-  }
 
   const filteredFaq = FAQ_ITEMS.filter(
     (item) =>
@@ -229,43 +194,29 @@ export function HelpPage(): React.JSX.Element {
 
         {/* 3. THINKING TAB */}
         <TabsContent value="thinking" className="space-y-6">
-          <div className="rounded-lg border border-muted bg-muted/30 p-4 text-sm text-muted-foreground">
-            當您使用具備推理過程（Reasoning / Thinking）的模型時，可以在「設定 → 模型配置」中展開「自訂請求參數 (JSON)」，貼上以下參數微調推理預算。
-          </div>
-
+          <p className="text-sm text-muted-foreground">
+            在「設定 → 基礎模型配置」新增或編輯模型。選擇「OpenAI / 相容 Chat Completions」後，
+            可用「thinking 引數」處理服務相容性。
+          </p>
           <div className="grid gap-4 md:grid-cols-2">
-            {THINKING_CONFIGS.map((item, idx) => (
-              <Card key={idx} className="relative flex flex-col justify-between p-5">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <h3 className="font-semibold text-foreground">{item.title}</h3>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(item.json, idx)}
-                      className="inline-flex items-center gap-1 rounded border px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted"
-                      title="複製 JSON"
-                    >
-                      {copiedIndex === idx ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-green-600" />
-                          <span className="text-green-600">已複製</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" />
-                          <span>複製</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <p className="mt-2 text-xs text-muted-foreground">{item.desc}</p>
-                </div>
-                <pre className="mt-3 overflow-x-auto rounded bg-muted/70 p-3 font-mono text-xs text-foreground">
-                  {item.json}
-                </pre>
-              </Card>
-            ))}
+            <Card className="space-y-2 p-5">
+              <h3 className="font-semibold text-foreground">自動處理（推薦）</h3>
+              <p className="text-sm text-muted-foreground">
+                自訂 Chat Completions 網址通常會收到 <code>thinking.type=disabled</code>。
+                網址留空或使用 <code>api.openai.com</code> 時，程式會省略這個引數。
+              </p>
+            </Card>
+            <Card className="space-y-2 p-5">
+              <h3 className="font-semibold text-foreground">不傳送 thinking 引數</h3>
+              <p className="text-sm text-muted-foreground">
+                若服務回覆 <code>unsupported parameter: thinking</code>，請改選這一項並儲存。
+                程式會省略這個引數，推理行為由服務端決定。
+              </p>
+            </Card>
           </div>
+          <p className="text-sm text-muted-foreground">
+            選擇 OpenAI Responses 時，程式會隱藏這個選單，也會省略上述相容性引數。
+          </p>
         </TabsContent>
       </Tabs>
     </div>
